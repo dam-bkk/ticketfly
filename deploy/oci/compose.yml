@@ -1,4 +1,4 @@
-# Dev/demo deployment on the OCI VM (ticketfly.damien.asia). Production is Azure — see infra/.
+# Dev/demo deployment on the OCI VM (ticketfly.qndev.net, behind Zero Trust team qninternal). Production is Azure — see infra/.
 # VM: cd /opt/apps/ticketfly && git pull --ff-only && sudo docker compose -f deploy/oci/compose.yml up --build -d
 # First run / reset data: sudo docker compose -f deploy/oci/compose.yml --profile seed run --rm seed
 name: ticketfly
@@ -27,6 +27,8 @@ services:
     environment:
       DATABASE_URL: postgres://ticketfly:ticketfly-dev-only@db:5432/ticketfly
       APP_ENV: demo
+      ACCESS_TEAM: qninternal
+      ACCESS_AUD: ${ACCESS_AUD:-}
       APP_VERSION: ${APP_VERSION:-0.1.0}
       GIT_SHA: ${GIT_SHA:-local}
     ports: ["172.18.0.1:3025:3000"]
